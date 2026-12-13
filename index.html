@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squishy Spotter</title>
+<meta name="claude:search" content="A bright, bubbly kids' page for hunting squishy toys at nearby stores. Pick a kind of squishy, type a ZIP code, and tap big buttons to see each store's squishies and find their shops within 10 miles. Cartoon squishies in the header squish when tapped. Like a toy-finder or store locator made for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd8ec,#2b1433);
+--band:light-dark(#fff4fa,#3a1d45);
+--ink:light-dark(#3b1645,#ffeef8);
+--soft:light-dark(#7a4a86,#e6c3ee);
+--pink:#ff5fae;--sky:#5cc4ff;--sun:#ffd23f;
+--card:light-dark(#ffffff,#4a2757);
+--line:light-dark(#f3b6d6,#6d3e7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 10px;font-weight:700;color:var(--ink)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--soft);max-width:34em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.art{width:100%;height:auto;display:block;max-height:380px}
+.sq{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
+.sq.go{animation:squish .6s ease}
+@keyframes squish{0%{transform:scale(1,1)}25%{transform:scale(1.25,.7)}50%{transform:scale(.9,1.12)}75%{transform:scale(1.05,.95)}100%{transform:scale(1,1)}}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box}
+.bob2{animation-delay:-1.1s}.bob3{animation-delay:-2.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* controls */
+.panel{background:var(--band);border-radius:32px;padding:clamp(18px,3vw,32px);margin-top:20px;box-shadow:0 8px 0 var(--line)}
+label{display:block;font-weight:600;font-size:19px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input{font:inherit;font-size:22px;width:9ch;padding:10px 16px;border-radius:20px;border:3px solid var(--pink);background:var(--card);color:var(--ink);min-height:54px;letter-spacing:.08em}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.hint{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-weight:600;font-size:17px;border:3px solid var(--pink);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;min-height:48px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pink);color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px;margin-top:22px}
+.store{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 7px 0 var(--c)}
+.store h3{margin:0;font-size:26px;line-height:1.1;display:flex;align-items:center;gap:12px}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--c);flex:none;display:grid;place-items:center}
+.store p{margin:0;color:var(--soft);font-size:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:18px;border-radius:18px;min-height:52px;padding:8px 14px;text-align:center}
+.b1{background:var(--c);color:#fff}
+.b2{background:transparent;color:var(--ink);border:3px solid var(--c)}
+.btn:hover{filter:brightness(1.07)}
+.pill{display:inline-block;background:var(--sun);color:#3b1645;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:18px}
+.step{background:var(--card);border-radius:24px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start}
+.num{width:52px;height:52px;border-radius:50%;background:var(--sky);color:#fff;font-weight:700;font-size:26px;display:grid;place-items:center}
+.step b{display:block;font-size:19px}
+
+.grown{background:var(--band)}
+.grown p{max-width:62ch}
+footer{text-align:center;color:var(--soft);font-size:15px}
+
+@media(prefers-reduced-motion:reduce){.sq.go,.bob{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Squishy Spotter</h1>
+   <p class="lead">Find squishies at stores near you! Pick the kind you want, type your ZIP code, then tap a store.</p>
+   <p class="hint">Psst… tap the squishies. They squish!</p>
+  </div>
+  <svg class="art" viewBox="0 0 520 380" role="img" aria-label="Three cartoon squishies: a peach, a kitty bun and a cloud, sitting on a shelf">
+   <defs>
+    <linearGradient id="gPeach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4a8"/><stop offset="1" stop-color="#ff8f8f"/></linearGradient>
+    <linearGradient id="gCat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+    <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f7ff"/><stop offset="1" stop-color="#a9dcff"/></linearGradient>
+    <linearGradient id="gShelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7fbf"/><stop offset="1" stop-color="#e14b98"/></linearGradient>
+   </defs>
+   <!-- sparkles -->
+   <g fill="#ffd23f">
+    <path d="M60 60 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+    <path d="M470 40 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+    <path d="M300 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+   </g>
+   <circle cx="420" cy="110" r="6" fill="#5cc4ff"/><circle cx="110" cy="150" r="5" fill="#5cc4ff"/>
+   <!-- shelf -->
+   <ellipse cx="260" cy="350" rx="240" ry="14" fill="#000" opacity=".12"/>
+   <rect x="20" y="318" width="480" height="30" rx="14" fill="url(#gShelf)"/>
+   <rect x="34" y="322" width="452" height="6" rx="3" fill="#fff" opacity=".35"/>
+
+   <!-- peach -->
+   <g class="bob"><g class="sq" data-say="Peachy!">
+    <ellipse cx="120" cy="318" rx="74" ry="9" fill="#000" opacity=".15"/>
+    <path d="M120 170 C60 170 44 230 50 270 C56 305 90 318 120 318 C150 318 184 305 190 270 C196 230 180 170 120 170Z" fill="url(#gPeach)"/>
+    <path d="M120 176 C112 210 112 260 120 314" stroke="#ff7a7a" stroke-width="4" fill="none" opacity=".6"/>
+    <path d="M70 220 C68 200 84 186 100 182" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".6"/>
+    <path d="M120 172 C126 150 150 140 168 146 C160 166 140 176 120 172Z" fill="#7ad38a"/>
+    <path d="M120 172 C140 160 152 152 166 147" stroke="#4fae63" stroke-width="3" fill="none"/>
+    <circle cx="96" cy="256" r="7" fill="#3b1645"/><circle cx="144" cy="256" r="7" fill="#3b1645"/>
+    <circle cx="98" cy="253" r="2.4" fill="#fff"/><circle cx="146" cy="253" r="2.4" fill="#fff"/>
+    <path d="M110 270 Q120 280 130 270" stroke="#3b1645" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="80" cy="274" rx="11" ry="7" fill="#ff5f8f" opacity=".5"/><ellipse cx="160" cy="274" rx="11" ry="7" fill="#ff5f8f" opacity=".5"/>
+   </g></g>
+
+   <!-- kitty bun -->
+   <g class="bob bob2"><g class="sq" data-say="Meow!">
+    <ellipse cx="270" cy="318" rx="86" ry="10" fill="#000" opacity=".15"/>
+    <path d="M200 150 L214 92 L250 132 Z" fill="#ffe08a"/><path d="M340 150 L326 92 L290 132 Z" fill="#ffe08a"/>
+    <path d="M212 136 L219 108 L236 128 Z" fill="#ffb3cf"/><path d="M328 136 L321 108 L304 128 Z" fill="#ffb3cf"/>
+    <path d="M270 120 C190 120 180 200 184 250 C188 300 226 318 270 318 C314 318 352 300 356 250 C360 200 350 120 270 120Z" fill="url(#gCat)"/>
+    <path d="M206 186 C210 160 228 142 250 136" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M232 222 Q242 210 252 222" stroke="#3b1645" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M288 222 Q298 210 308 222" stroke="#3b1645" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M262 240 L278 240 L270 248Z" fill="#ff7fa8"/>
+    <path d="M270 248 Q262 258 254 252 M270 248 Q278 258 286 252" stroke="#3b1645" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="220" cy="248" rx="13" ry="8" fill="#ff7fa8" opacity=".45"/><ellipse cx="320" cy="248" rx="13" ry="8" fill="#ff7fa8" opacity=".45"/>
+    <path d="M196 238 L170 232 M196 248 L172 252 M344 238 L370 232 M344 248 L368 252" stroke="#c99a3a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M226 300 Q270 312 314 300" stroke="#f0c45a" stroke-width="4" fill="none" stroke-linecap="round"/>
+   </g></g>
+
+   <!-- cloud -->
+   <g class="bob bob3"><g class="sq" data-say="So soft!">
+    <ellipse cx="420" cy="318" rx="72" ry="9" fill="#000" opacity=".15"/>
+    <path d="M362 318 C334 318 330 280 352 270 C346 240 376 222 398 236 C408 206 452 206 460 238 C486 232 504 260 490 282 C508 296 498 318 476 318 Z" fill="url(#gCloud)"/>
+    <path d="M370 262 C372 248 384 240 396 242" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <circle cx="404" cy="282" r="6" fill="#3b1645"/><circle cx="446" cy="282" r="6" fill="#3b1645"/>
+    <circle cx="406" cy="279" r="2" fill="#fff"/><circle cx="448" cy="279" r="2" fill="#fff"/>
+    <path d="M416 294 Q425 304 434 294" stroke="#3b1645" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="390" cy="298" rx="9" ry="6" fill="#ff7fa8" opacity=".5"/><ellipse cx="460" cy="298" rx="9" ry="6" fill="#ff7fa8" opacity=".5"/>
+   </g></g>
+   <text id="say" x="260" y="60" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#ff5fae"></text>
+  </svg>
+ </div>
+
+ <div class="wrap panel">
+  <div class="grid2">
+   <div>
+    <label for="zip">My ZIP code</label>
+    <div class="row">
+     <input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="76020" aria-describedby="ziphint">
+    </div>
+    <p class="hint" id="ziphint">We look for stores within <b>10 miles</b>.</p>
+   </div>
+   <div>
+    <label id="kindlbl">What kind of squishy?</label>
+    <div class="chips" id="kinds" role="group" aria-labelledby="kindlbl"></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band" id="stores" aria-labelledby="sh">
+  <div class="wrap">
+   <h2 id="sh">Stores that sell squishies</h2>
+   <p class="lead" id="status">Type your ZIP code above to find stores close by.</p>
+   <div class="stores" id="list"></div>
+  </div>
+ </section>
+
+ <section class="band" aria-labelledby="hh">
+  <div class="wrap">
+   <h2 id="hh">How to be a squishy detective</h2>
+   <div class="steps">
+    <div class="step"><span class="num">1</span><div><b>Pick a store</b>Tap the big “See squishies” button.</div></div>
+    <div class="step"><span class="num">2</span><div><b>Choose your store</b>On the store's website, pick the shop closest to you.</div></div>
+    <div class="step"><span class="num">3</span><div><b>Look for “in stock”</b>That means it's on the shelf right now!</div></div>
+    <div class="step"><span class="num">4</span><div><b>Ask a grown-up</b>Use “Stores near me” to get directions.</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band grown" aria-labelledby="gh">
+  <div class="wrap">
+   <h2 id="gh">For grown-ups</h2>
+   <p>Each “See squishies” button opens that store's own website, searching for the kind of squishy picked above. Stores don't share their shelf stock with other websites, so this page can't show “in stock” itself. On the store's site, set your store (Target calls it “My store”, Walmart lets you pick a store for pickup) and its listings will say whether each item is in stock there.</p>
+   <p>“Stores near me” opens a map search for that store near your ZIP code. Check the distance there; most areas have several within 10 miles. Call ahead to be sure, since small toys sell out fast.</p>
+  </div>
+ </section>
+</main>
+
+<footer class="band"><div class="wrap">Squishy Spotter · Made with love for a squishy fan</div></footer>
+
+<script>
+{
+const kinds=[
+ {k:'squishy',t:'All squishies'},
+ {k:'squishmallow',t:'Squishmallows'},
+ {k:'mochi squishy',t:'Mochi'},
+ {k:'squishy food toy',t:'Food squishies'},
+ {k:'squishy animal',t:'Animals'},
+ {k:'slow rise squishy',t:'Slow rise'},
+ {k:'stress ball',t:'Stress balls'}
+];
+const stores=[
+ {n:'Target',c:'#e8202f',note:'Lots of squishies in the toy aisle.',url:q=>'https://www.target.com/s?searchTerm='+q,stock:true},
+ {n:'Walmart',c:'#1f6fe0',note:'Big toy section, often near checkout too.',url:q=>'https://www.walmart.com/search?q='+q,stock:true},
+ {n:'Five Below',c:'#7a3bd1',note:'Tons of fun squishies for $5 or less.',url:q=>'https://www.fivebelow.com/search?q='+q},
+ {n:"Claire's",c:'#ff4fa3',note:'Cute and sparkly squishies.',url:q=>'https://www.claires.com/us/search?q='+q},
+ {n:'Michaels',c:'#d1342a',note:'Look near the kids crafts and gifts.',url:q=>'https://www.michaels.com/search?q='+q,stock:true},
+ {n:'Barnes & Noble',c:'#2c7a5a',note:'Check the toys and games corner.',url:q=>'https://www.barnesandnoble.com/s/'+q}
+];
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let kind=store.get('ss-kind')||'squishy';
+if(!kinds.some(x=>x.k===kind))kind='squishy';
+const zipEl=$('#zip');
+zipEl.value=store.get('ss-zip')||'';
+
+function drawKinds(){
+ $('#kinds').innerHTML=kinds.map(x=>`<button type="button" class="chip" data-k="${x.k}" aria-pressed="${x.k===kind}">${x.t}</button>`).join('');
+}
+const pin='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>';
+const blob='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3C6 3 3 9 3 14c0 6 4 9 10 9s10-3 10-9c0-5-3-11-10-11Z" fill="#fff"/><circle cx="9.5" cy="14" r="1.7" fill="#3b1645"/><circle cx="16.5" cy="14" r="1.7" fill="#3b1645"/><path d="M11 17q2 2 4 0" stroke="#3b1645" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+function drawStores(){
+ const z=zipEl.value.trim();
+ const ok=/^\d{5}$/.test(z);
+ const q=encodeURIComponent(kind);
+ const label=kinds.find(x=>x.k===kind).t.toLowerCase();
+ $('#status').textContent=ok?`Looking for ${label} near ${z}. Tap a store!`:'Type your ZIP code above to find stores close by.';
+ $('#list').innerHTML=stores.map(s=>{
+  const map=ok?'https://www.google.com/maps/search/'+encodeURIComponent(s.n+' near '+z):'';
+  return `<article class="store" style="--c:${s.c}">
+   <h3><span class="dot">${blob}</span>${s.n}</h3>
+   <p>${s.note}${s.stock?' <span class="pill">Shows store stock</span>':''}</p>
+   <a class="btn b1" href="${s.url(q)}" target="_blank" rel="noopener">See squishies</a>
+   ${ok?`<a class="btn b2" href="${map}" target="_blank" rel="noopener">${pin} Stores near ${z}</a>`:`<span class="btn b2" aria-disabled="true" style="opacity:.55">${pin} Add ZIP to find stores</span>`}
+  </article>`}).join('');
+}
+$('#kinds').addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ kind=b.dataset.k;store.set('ss-kind',kind);drawKinds();drawStores();
+});
+zipEl.addEventListener('input',()=>{
+ zipEl.value=zipEl.value.replace(/\D/g,'').slice(0,5);
+ store.set('ss-zip',zipEl.value);drawStores();
+});
+const say=$('#say');let t;
+document.querySelectorAll('.sq').forEach(g=>g.addEventListener('click',()=>{
+ g.classList.remove('go');void g.getBBox();g.classList.add('go');
+ say.textContent=g.dataset.say;clearTimeout(t);t=setTimeout(()=>say.textContent='',1200);
+}));
+drawKinds();drawStores();
+}
+</script>
+</body>
+</html>
